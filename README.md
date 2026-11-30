@@ -6,7 +6,7 @@ A clean build of [3x-ui](https://github.com/MHSanaei/3x-ui) without ads or donat
 
 ### Current state
 
-- **Fork:** [Packages](https://github.com/Az-1-2/pure-3x-ui-docker/pkgs/container/pure-3x-ui)
+- **Fork:** [Packages](https://github.com/Az-1-2/pure-3x-ui-docker/pkgs/container/pure-3x-ui-docker)
 - **Upstream:** [Packages](https://github.com/MHSanaei/3x-ui/pkgs/container/3x-ui)
 
 ## Upstream Release Tracking
@@ -36,7 +36,7 @@ This is a fork of the **pure-3x-ui** panel by [vermiliondevil-web](https://githu
 ```
 services:
   3xui:
-    image: ghcr.io/az-1-2/pure-3x-ui:latest
+    image: ghcr.io/az-1-2/pure-3x-ui-docker:latest
     container_name: 3x-ui
     # hostname: yourhostname <- optional
     # Optional hard memory cap. When set, the panel derives its Go soft limit
@@ -77,13 +77,13 @@ services:
 
 1. Run 
 ```
-docker run --name 3x-ui -v $PWD/db/:/etc/x-ui/ -v $PWD/cert/:/root/cert/ -v $PWD/acme/:/root/.acme.sh/ -e XRAY_VMESS_AEAD_FORCED=false -e XUI_ENABLE_FAIL2BAN=true -e XUI_GOGC=50 -e XUI_MEMORY_RELEASE_INTERVAL=5 -e XUI_MEMORY_LIMIT=256 -e XUI_LOG_LEVEL=warning -e XUI_DEBUG=false -e XUI_PORT=2053 -t -p 2053:2053 -p 2096:2096 -p 443:443 --restart unless-stopped ghcr.io/az-1-2/pure-3x-ui:latest
+docker run --name 3x-ui -v $PWD/db/:/etc/x-ui/ -v $PWD/cert/:/root/cert/ -v $PWD/acme/:/root/.acme.sh/ -e XRAY_VMESS_AEAD_FORCED=false -e XUI_ENABLE_FAIL2BAN=true -e XUI_GOGC=50 -e XUI_MEMORY_RELEASE_INTERVAL=5 -e XUI_MEMORY_LIMIT=256 -e XUI_LOG_LEVEL=warning -e XUI_DEBUG=false -e XUI_PORT=2053 -t -p 2053:2053 -p 2096:2096 -p 443:443 --restart unless-stopped ghcr.io/az-1-2/pure-3x-ui-docker:latest
 ```
 
 **Notes**: This is recommended for testing only, for a regular setup, it is highly recommended to use compose. 
 
 ### Convert an existing 3x-ui install
-- If you already have 3x-ui running in Docker, you can simply use `ghcr.io/az-1-2/pure-3x-ui:latest` as a drop in replacement image without any modifications and recreate your container. 
+- If you already have 3x-ui running in Docker, you can simply use `ghcr.io/az-1-2/pure-3x-ui-docker:latest` as a drop in replacement image without any modifications and recreate your container. 
 
 - If you run 3x-ui as a binary (or installed via install.sh), then you will need to backup your sqlite file and follow the compose instructions above, then reimport the sqlite file when installed. However, if you do not want or need to run 3x-ui in Docker, then it is recommended to instead go to [pure-3x-ui](https://github.com/vermiliondevil-web/pure-3x-ui/) and follow its instructions. 
 
@@ -128,15 +128,6 @@ docker buildx build \
             --tag "$IMAGE:latest" \
             --push .
 ```
-
-### When to publish a new release
-
-- ✅ Sanaei released a **new stable release**.
-- ✅ **Important bug fixes** have accumulated.
-- ✅ You made **significant changes**.
-- ❌ **Do not** publish a new release for **every commit** from Sanaei.
-
-**Rule:** the version in `internal/config/version` **must match** the tag.
 ---
 
 ## Upstream synchronization
