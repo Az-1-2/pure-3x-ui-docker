@@ -85,6 +85,8 @@ cd pure-3x-ui-docker`
 2. Edit the included compose, [this](https://github.com/Az-1-2/pure-3x-ui-docker/blob/main/docker-compose.yml) is a compose example to look at. All the available env vars are documented in [here.](https://github.com/Az-1-2/pure-3x-ui-docker/blob/main/.env.example)
 3. Build the image and start the container with `docker compose up -d --build`
 
+For more information on how to setup a 3x-ui panel in Docker, consult the [upstream instructions](https://docs.sanaei.dev). Always remember to **replace upstream's image with this one's** if doing this. 
+
 ## Automation
 
 The repository has **two GitHub Actions workflows**:
