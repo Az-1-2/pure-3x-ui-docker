@@ -14,7 +14,7 @@ Unlike [pure-3x-ui](https://github.com/vermiliondevil-web/pure-3x-ui/) itself, t
 
 ## Support
 
-This fork **does not accept donations** and contains no ads. If you want to support **upstream development** — please refer to the [original repository](https://github.com/MHSanaei/3x-ui).
+This fork **does not accept donations** and contains no ads. If you want to support **upstream development** then please refer to the [original repository](https://github.com/MHSanaei/3x-ui).
 
 ## About the project
 
@@ -132,10 +132,6 @@ Code is pulled automatically via the `Sync Upstream` workflow, and releases are 
 
 - `v*` tags are verified releases for production.
 
-## Code review before release
-
-This fork is **not** a simple copy of upstream. Every release is checked for personal data leaks, telemetry, and hidden network requests.
-
 ### Why this matters
 
 The original 3x-ui is developed by a **community of 310+ contributors**. Any PR can add:
@@ -145,7 +141,7 @@ The original 3x-ui is developed by a **community of 310+ contributors**. Any PR 
 - Environment scanning (checking `.env`, `.git/config`).
 - New dependencies with unknown behavior.
 
-**The upstream author does not check every PR** for privacy. His priority is functionality and monetization.
+**Sanaei does not check every PR** for privacy. His main priority is functionality and monetization.
 
 ### What is checked in this fork
 
