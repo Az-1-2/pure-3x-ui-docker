@@ -12,17 +12,9 @@ A clean build of [3x-ui](https://github.com/MHSanaei/3x-ui) without ads or donat
 ## Upstream Release Tracking
 Unlike [pure-3x-ui](https://github.com/vermiliondevil-web/pure-3x-ui/) itself, this fork ****does update on every upstream release****. 
 
-## Who this fork is for
-
-This fork is **for personal use** for those who prefer or must use containerised environments to run applications over binaries on host. The author not sell keys, does not provide access services, and does not serve clients.
-
-**If you sell access** — this fork is probably **not for you**. Use [upstream](https://github.com/MHSanaei/3x-ui) — it has all the features for large setups, and they are properly supported.
-
 ## Support
 
-This fork **does not accept donations** and contains no ads. The project is distributed as-is, for personal and non-commercial use.
-
-If you want to support **upstream development** — please refer to the [original repository](https://github.com/MHSanaei/3x-ui).
+This fork **does not accept donations** and contains no ads. If you want to support **upstream development** — please refer to the [original repository](https://github.com/MHSanaei/3x-ui).
 
 ## About the project
 
@@ -80,17 +72,17 @@ services:
 docker run --name 3x-ui -v $PWD/db/:/etc/x-ui/ -v $PWD/cert/:/root/cert/ -v $PWD/acme/:/root/.acme.sh/ -e XRAY_VMESS_AEAD_FORCED=false -e XUI_ENABLE_FAIL2BAN=true -e XUI_GOGC=50 -e XUI_MEMORY_RELEASE_INTERVAL=5 -e XUI_MEMORY_LIMIT=256 -e XUI_LOG_LEVEL=warning -e XUI_DEBUG=false -e XUI_PORT=2053 -t -p 2053:2053 -p 2096:2096 -p 443:443 --restart unless-stopped ghcr.io/az-1-2/pure-3x-ui-docker:latest
 ```
 
-**Notes**: This is recommended for testing only, for a regular setup, it is highly recommended to use compose. 
+**Notes**: This is recommended for testing only, for a regular setup, it is highly recommended to use compose as compose setups are easier to modify and configure than command ones. 
 
 ### Convert an existing 3x-ui install
 - If you already have 3x-ui running in Docker, you can simply use `ghcr.io/az-1-2/pure-3x-ui-docker:latest` as a drop in replacement image without any modifications and recreate your container. 
 
-- If you run 3x-ui as a binary (or installed via install.sh), then you will need to backup your sqlite file and follow the compose instructions above, then reimport the sqlite file when installed. However, if you do not want or need to run 3x-ui in Docker, then it is recommended to instead go to [pure-3x-ui](https://github.com/vermiliondevil-web/pure-3x-ui/) and follow its instructions. 
+- If you run 3x-ui as a binary (or installed via install.sh), then you will need to backup your sqlite file and follow the compose instructions above, then reimport the sqlite file when installed. If you do not want or need to run 3x-ui in Docker, then it is recommended to instead go to [pure-3x-ui](https://github.com/vermiliondevil-web/pure-3x-ui/) and follow its instructions. 
 
 ### Building from source
 1. Clone the repo with git `git clone https://github.com/Az-1-2/pure-3x-ui-docker.git &&
 cd pure-3x-ui-docker`
-2. Edit the included compose as you wish
+2. Edit the included compose, [this](https://github.com/Az-1-2/pure-3x-ui-docker/blob/main/docker-compose.yml) is a compose example to look at. All the available env vars are documented in [here.](https://github.com/Az-1-2/pure-3x-ui-docker/blob/main/.env.example)
 3. Build the image and start the container with `docker compose up -d --build`
 
 ## Automation
